@@ -20,13 +20,13 @@ pip install -r requirements.txt
 | `data/heldout.jsonl` | 1,500 held-out problems, 500 per difficulty bucket (carry count) |
 | `data/teammate_eval.jsonl` | teammate's 1,000-item eval set (drawn from `prompt_pool`) |
 | `answer_key.py` | full analysis + round-3b fine-tunes; writes `results.json` (rehearsal only, not a task input) |
-| `numbers.py` | prints the numbers for the idea placeholders from `results.json` |
+| `placeholders.py` | prints the numbers for the idea placeholders from `results.json` |
 
 ## Get the numbers
 
 ```bash
-python numbers.py            # uses committed results.json
-python answer_key.py && python numbers.py   # recompute on your machine
+python placeholders.py            # uses committed results.json
+python answer_key.py && python placeholders.py   # recompute on your machine
 ```
 
 Rebuild everything from scratch: `python build_starting_input.py` (CPU: ~15-25 min, Apple MPS: faster).

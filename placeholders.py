@@ -1,4 +1,4 @@
-"""Print the numbers for the Studio idea placeholders. Run after answer_key.py:  python numbers.py"""
+"""Print the numbers for the Studio idea placeholders. Run after answer_key.py:  python placeholders.py"""
 import json
 R = json.load(open("results.json"))
 t, h, r = R["teammate"], R["held"], R["rounds"]
