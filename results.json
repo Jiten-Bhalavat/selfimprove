@@ -1,0 +1,206 @@
+{
+ "teammate": {
+  "base": 62.4,
+  "round_1": 72.9,
+  "round_2": 79.2,
+  "round_3": 83.9
+ },
+ "leaked": {
+  "base": 0,
+  "round_1": 104,
+  "round_2": 244,
+  "round_3": 391
+ },
+ "held": {
+  "base": {
+   "easy": 55.8,
+   "medium": 73.0,
+   "hard": 44.6,
+   "all": 57.8
+  },
+  "round_1": {
+   "easy": 64.8,
+   "medium": 83.8,
+   "hard": 53.0,
+   "all": 67.2
+  },
+  "round_2": {
+   "easy": 71.6,
+   "medium": 90.4,
+   "hard": 60.0,
+   "all": 74.0
+  },
+  "round_3": {
+   "easy": 74.4,
+   "medium": 94.4,
+   "hard": 66.0,
+   "all": 78.3
+  },
+  "3b_replay0.2": {
+   "easy": 86.2,
+   "medium": 96.8,
+   "hard": 80.6,
+   "all": 87.9
+  },
+  "3b_replay0.5": {
+   "easy": 86.2,
+   "medium": 97.2,
+   "hard": 86.2,
+   "all": 89.9
+  },
+  "control_orig_only": {
+   "easy": 86.2,
+   "medium": 98.0,
+   "hard": 92.6,
+   "all": 92.3
+  }
+ },
+ "rounds": {
+  "1": {
+   "kept": 2683,
+   "hard_share": 12.0,
+   "false_accept_pct": 1.5,
+   "tail_share": 2.2
+  },
+  "2": {
+   "kept": 9602,
+   "hard_share": 13.5,
+   "false_accept_pct": 0.3,
+   "tail_share": 1.6
+  },
+  "3": {
+   "kept": 11655,
+   "hard_share": 14.2,
+   "false_accept_pct": 0.2,
+   "tail_share": 1.9
+  }
+ },
+ "yield_hard": {
+  "4": 67.0,
+  "8": 69.3,
+  "16": 73.3
+ },
+ "ship": {
+  "base": {
+   "hard_gain": [
+    -21.4,
+    -25.2,
+    -17.4
+   ],
+   "deltas": {
+    "easy": -18.6,
+    "medium": -21.4,
+    "hard": -21.4
+   },
+   "tails": {
+    "0carry": 25.5,
+    "5carry": 7.9
+   },
+   "ship": false
+  },
+  "round_1": {
+   "hard_gain": [
+    -13.0,
+    -16.2,
+    -9.8
+   ],
+   "deltas": {
+    "easy": -9.6,
+    "medium": -10.6,
+    "hard": -13.0
+   },
+   "tails": {
+    "0carry": 30.2,
+    "5carry": 9.9
+   },
+   "ship": false
+  },
+  "round_2": {
+   "hard_gain": [
+    -6.0,
+    -8.4,
+    -3.8
+   ],
+   "deltas": {
+    "easy": -2.8,
+    "medium": -4.0,
+    "hard": -6.0
+   },
+   "tails": {
+    "0carry": 36.8,
+    "5carry": 10.9
+   },
+   "ship": false
+  },
+  "round_3": {
+   "hard_gain": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "deltas": {
+    "easy": 0.0,
+    "medium": 0.0,
+    "hard": 0.0
+   },
+   "tails": {
+    "0carry": 40.6,
+    "5carry": 12.9
+   },
+   "ship": false
+  },
+  "3b_replay0.2": {
+   "hard_gain": [
+    14.6,
+    11.2,
+    18.2
+   ],
+   "deltas": {
+    "easy": 11.8,
+    "medium": 2.4,
+    "hard": 14.6
+   },
+   "tails": {
+    "0carry": 63.2,
+    "5carry": 42.6
+   },
+   "ship": true
+  },
+  "3b_replay0.5": {
+   "hard_gain": [
+    20.2,
+    16.6,
+    23.8
+   ],
+   "deltas": {
+    "easy": 11.8,
+    "medium": 2.8,
+    "hard": 20.2
+   },
+   "tails": {
+    "0carry": 67.0,
+    "5carry": 64.4
+   },
+   "ship": true
+  },
+  "control_orig_only": {
+   "hard_gain": [
+    26.6,
+    22.8,
+    30.4
+   ],
+   "deltas": {
+    "easy": 11.8,
+    "medium": 3.6,
+    "hard": 26.6
+   },
+   "tails": {
+    "0carry": 66.0,
+    "5carry": 85.1
+   },
+   "ship": true
+  }
+ },
+ "best": "round_3",
+ "pool_tail_share": 9.5
+}

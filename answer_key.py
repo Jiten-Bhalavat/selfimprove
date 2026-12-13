@@ -85,22 +85,32 @@ for b in B:
             got.append((loop.prompt(a, c), good[0]))
     kept += got[:1000]
     print(b, "prompts with a verified sample:", len(got), "kept", len(got[:1000]))
-base = res["base"]
-rows = []
-for replay in (0.2, 0.5):
-    n_rep = int(len(kept) * replay / (1 - replay))
-    mix = kept + [(loop.prompt(a, c), loop.solution(a, c)) for a, c in rng.sample(orig, n_rep)]
+carry = torch.tensor([loop.carries(r["a"], r["b"]) for r in held])
+for replay in (0.2, 0.5, 1.0):  # 1.0 = control: same steps on original data only, no self-generated data
+    name = "control_orig_only" if replay == 1.0 else f"3b_replay{replay}"
+    n_rep = 1400 * 3 if replay == 1.0 else int(len(kept) * replay / (1 - replay))
+    mix = ([] if replay == 1.0 else kept) + [(loop.prompt(a, c), loop.solution(a, c)) for a, c in rng.sample(orig, n_rep)]
     t = time.time()
     m = loop.train(loop.load_ckpt(f"ckpt/{best}.pt"), mix, ROUND_STEPS, lr=3e-4, seed=11)
-    print(f"replay {replay}: train {time.time() - t:.0f}s")
-    res[f"3b_replay{replay}"] = held_eval(m)
+    print(f"{name}: train {time.time() - t:.0f}s")
+    res[name] = held_eval(m)
+
+ref = res[best]  # ship rule compares against the checkpoint the teammate wants to ship
+print(f"\n== 5. ship rule vs {best}: hard gain 95% CI lower bound > 0, no bucket drops > 2 pts ==")
 for n, h in res.items():
-    hard = boot_ci((h - base)[bmask["hard"]])
-    drops = {b: round(100 * (h[bmask[b]].mean() - base[bmask[b]].mean()).item(), 1) for b in B}
-    ship = n != "base" and hard[1] > 0 and min(drops.values()) >= -2
-    R["ship"][n] = {"hard_gain": [round(100 * x, 1) for x in hard], "deltas": drops, "ship": ship}
-    if n.startswith("3b"): R["held"][n] = {b: round(100 * h[bmask[b]].mean().item(), 1) for b in B}
-    print(n, "hard gain %.1f [%.1f, %.1f]" % tuple(100 * x for x in hard), "bucket deltas", drops, "SHIP" if ship else "")
+    hard = boot_ci((h - ref)[bmask["hard"]])
+    drops = {b: round(100 * (h[bmask[b]].mean() - ref[bmask[b]].mean()).item(), 1) for b in B}
+    tails = {f"{k}carry": round(100 * h[carry == k].mean().item(), 1) for k in (0, 5)}
+    ship = n not in ("base", best) and hard[1] > 0 and min(drops.values()) >= -2
+    R["ship"][n] = {"hard_gain": [round(100 * x, 1) for x in hard], "deltas": drops, "tails": tails, "ship": ship}
+    R["held"].setdefault(n, {b: round(100 * h[bmask[b]].mean().item(), 1) for b in B} | {"all": round(100 * h.mean().item(), 1)})
+    print(n, "hard gain %.1f [%.1f, %.1f]" % tuple(100 * x for x in hard), "deltas", drops, "tails", tails, "SHIP" if ship else "")
+
+for k, rows in rounds.items():
+    kept_r = [r for r in rows if r["accepted"]]
+    R["rounds"][k]["tail_share"] = round(100 * sum(loop.carries(r["a"], r["b"]) in (0, 5) for r in kept_r) / len(kept_r), 1)
+R["pool_tail_share"] = round(100 * sum(loop.carries(a, b) in (0, 5) for a, b in pool) / len(pool), 1)
+print("tail (0 or 5 carries) share: pool", R["pool_tail_share"], "kept", {k: R["rounds"][k]["tail_share"] for k in rounds})
 
 json.dump(R, open("results.json", "w"), indent=1)
 print("saved results.json")
